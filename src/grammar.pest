@@ -1,0 +1,49 @@
+file = { SOI ~ statement* ~ EOI }
+
+statement = {
+    comment
+  | const_decl
+  | value
+}
+
+comment = @{ "#"? ~ (!"\n" ~ ANY)* ~ ("\n" | EOI) }
+
+ident = @{ ("_" | 'a'..'z')+ }
+
+oct_number = @{ "0" ~ ("00" | "0")? ~ '0'..'7'+ }
+
+value = {
+    const_expr
+  | dict
+  | oct_number
+  | ident
+}
+
+dict = {
+    "([" ~ (dict_entry)* ~ "])"
+}
+
+dict_entry = {
+    ident ~ ":" ~ value ~ ","
+}
+
+const_decl = {
+    ident ~ " " ~ value ~ "\n"
+}
+
+const_expr = {
+    "^+" ~ expr_op ~ expr_arg ~ expr_arg ~ "}"
+}
+
+expr_op = {
+    "+"
+  | "pow"
+}
+
+expr_arg = {
+    const_expr
+  | oct_number
+  | ident
+}
+
+WHITESPACE = _{ " " | "\t" | "\r" | "\n" }
