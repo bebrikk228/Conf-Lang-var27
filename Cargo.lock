@@ -3,15 +3,6 @@
 version = 4
 
 [[package]]
-name = "Conf_Lang_v27"
-version = "0.1.0"
-dependencies = [
- "clap",
- "pest",
- "pest_derive",
-]
-
-[[package]]
 name = "anstream"
 version = "1.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -131,6 +122,15 @@ name = "colorchoice"
 version = "1.0.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
+
+[[package]]
+name = "conf_lang_v27"
+version = "0.1.0"
+dependencies = [
+ "clap",
+ "pest",
+ "pest_derive",
+]
 
 [[package]]
 name = "find-msvc-tools"
